@@ -1,3 +1,8 @@
+## 开放世界线 · 酒肆伙计讨酒钱最小奇遇链（2026-12-01）
+- docs/random_adventure_chain_draft.md 新增最小单步链「酒肆伙计讨酒钱」（付清酒钱 / 推说下回定 / 无视）。
+- www/prototypes/adventure_chain/index.html 已支持切换到酒肆伙计链，选择即时显示模拟 rel 变化。
+- 仍不接入正式加载链。下一步：主人试打原型页与低模预览，或给新链加路径断言，或把货郎接进即时战原型，或继续加低模样例。
+
 ## 开放世界线 · 低模样例：酒肆伙计 + 货郎（2026-11-30）
 - 从 Cube 拼出酒肆伙计（托盘+酒壶）与货郎（背篓+货盘）加入 lowpoly_extra_chars.js，预览页下拉补全。
 - docs/openworld_upgrade.md 扩展样例列表已同步。
