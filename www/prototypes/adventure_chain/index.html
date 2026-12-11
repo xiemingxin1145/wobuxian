@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>随机奇遇链小闭环原型（船夫 / 乏丐 / 算命 / 小贩 / 更夫 / 铁匠 / 酒肆伙计 / 货郎 / 农人 / 樵夫 / 渔夫）</title>
+  <title>随机奇遇链小闭环原型（船夫 / 乏丐 / 算命 / 小贩 / 更夫 / 铁匠 / 酒肆伙计 / 货郎 / 农人 / 樵夫 / 渔夫 / 村姑）</title>
   <style>
     body { margin: 20px; background: #101b25; color: #f1e1c8; font: 15px/1.6 sans-serif; max-width: 640px; }
     h1 { font-size: 18px; }
@@ -31,6 +31,7 @@
       <option value="nongren">农人讨粮钱</option>
       <option value="qiaofu">樵夫讨柴钱</option>
       <option value="yufu">渔夫讨鱼钱</option>
+      <option value="cungu">村姑讨布钱</option>
     </select>
   </label>
 
@@ -104,7 +105,7 @@
         name: '酒肆伙计',
         meet: '酒肆里伙计端着托盘，走过来道：「少侠，这壶酒的钱还没结，讨要一下。」',
         opts: [
-          { id: 'pay', label: '付清酒钱', rel: 10, debt: 0, msg: '你付清了酒钱。伙计乐呵呵倒了一小杯送你。', cons: '后果：伙计 rel +10；可得一小杯酒或情报。' },
+          { id: 'pay', label: '付清酒钱', rel: 10, debt: 0, msg: '你付清了酒钱。伙计乐哮哮倒了一小杯送你。', cons: '后果：伙计 rel +10；可得一小杯酒或情报。' },
           { id: 'later', label: '推说下回定', rel: 0, debt: 0, msg: '你说：「下回定。」伙计点头，继续端盘。', cons: '后果：无变化。' },
           { id: 'ignore', label: '无视', rel: -7, debt: 0, msg: '你不理他。伙计在背后说你酒品不好。', cons: '后果：rel -7；可能传闲话酒客。' },
         ]
@@ -113,7 +114,7 @@
         name: '货郎',
         meet: '走村货郎背着篓，招手道：「少侠，这批货的钱还没结，讨要一下。」',
         opts: [
-          { id: 'pay', label: '付清货钱', rel: 9, debt: 0, msg: '你付清了货钱。货郎乐呵呵送了点小便宜。', cons: '后果：货郎 rel +9；可得一点小便宜或情报。' },
+          { id: 'pay', label: '付清货钱', rel: 9, debt: 0, msg: '你付清了货钱。货郎乐哮哮送了点小便宜。', cons: '后果：货郎 rel +9；可得一点小便宜或情报。' },
           { id: 'later', label: '推说下回定', rel: 0, debt: 0, msg: '你说：「下回定。」货郎点头，继续走村。', cons: '后果：无变化。' },
           { id: 'ignore', label: '无视', rel: -6, debt: 0, msg: '你不理他。货郎在背后说你货不值。', cons: '后果：rel -6；可能传言货不值。' },
         ]
@@ -122,7 +123,7 @@
         name: '农人',
         meet: '田野农人抬着铰头，招手道：「少侠，这批粮的钱还没结，讨要一下。」',
         opts: [
-          { id: 'pay', label: '付清粮钱', rel: 8, debt: 0, msg: '你付清了粮钱。农人乐呵呵送了一点粮食。', cons: '后果：农人 rel +8；可得一点粮食或情报。' },
+          { id: 'pay', label: '付清粮钱', rel: 8, debt: 0, msg: '你付清了粮钱。农人乐哮哮送了一点粮食。', cons: '后果：农人 rel +8；可得一点粮食或情报。' },
           { id: 'later', label: '推说下回定', rel: 0, debt: 0, msg: '你说：「下回定。」农人点头，继续干活。', cons: '后果：无变化。' },
           { id: 'ignore', label: '无视', rel: -4, debt: 0, msg: '你不理他。农人在背后说你粮不值。', cons: '后果：rel -4；可能传闲话粮不值。' },
         ]
@@ -131,7 +132,7 @@
         name: '樵夫',
         meet: '山林樵夫抬着斧头，招手道：「少侠，这批柴的钱还没结，讨要一下。」',
         opts: [
-          { id: 'pay', label: '付清柴钱', rel: 9, debt: 0, msg: '你付清了柴钱。樵夫乐呵呵送了一点柴火。', cons: '后果：樵夫 rel +9；可得一点柴火或情报。' },
+          { id: 'pay', label: '付清柴钱', rel: 9, debt: 0, msg: '你付清了柴钱。樵夫乐哮哮送了一点柴火。', cons: '后果：樵夫 rel +9；可得一点柴火或情报。' },
           { id: 'later', label: '推说下回定', rel: 0, debt: 0, msg: '你说：「下回定。」樵夫点头，继续砍柴。', cons: '后果：无变化。' },
           { id: 'ignore', label: '无视', rel: -5, debt: 0, msg: '你不理他。樵夫在背后说你柴不值。', cons: '后果：rel -5；可能传闲话柴不值。' },
         ]
@@ -140,9 +141,18 @@
         name: '渔夫',
         meet: '渔夫持着鱼竿，招手道：「少侠，这批鱼的钱还没结，讨要一下。」',
         opts: [
-          { id: 'pay', label: '付清鱼钱', rel: 8, debt: 0, msg: '你付清了鱼钱。渔夫乐呵呵送了一点鲜鱼。', cons: '后果：渔夫 rel +8；可得一点鲜鱼或情报。' },
+          { id: 'pay', label: '付清鱼钱', rel: 8, debt: 0, msg: '你付清了鱼钱。渔夫乐哮哮送了一点鲜鱼。', cons: '后果：渔夫 rel +8；可得一点鲜鱼或情报。' },
           { id: 'later', label: '推说下回定', rel: 0, debt: 0, msg: '你说：「下回定。」渔夫点头，继续下网。', cons: '后果：无变化。' },
           { id: 'ignore', label: '无视', rel: -5, debt: 0, msg: '你不理他。渔夫在背后说你鱼不值。', cons: '后果：rel -5；可能传闲话鱼不值。' },
+        ]
+      },
+      cungu: {
+        name: '村姑',
+        meet: '村落里村姑拿着布匹走过来，轻声说：「少侠，这批布的钱还没结，讨要一下。」',
+        opts: [
+          { id: 'pay', label: '付清布钱', rel: 9, debt: 0, msg: '你付清了布钱。村姑低头谢了，送了点布料。', cons: '后果：村姑 rel +9；可得一点布料或情报。' },
+          { id: 'later', label: '推说下回定', rel: 0, debt: 0, msg: '你说：「下回再结吧。」村姑应了声，继续走。', cons: '后果：无变化。' },
+          { id: 'ignore', label: '无视', rel: -5, debt: 0, msg: '你不理她。村姑在背后轻叹了一句。', cons: '后果：rel -5；可能传闲话布不值。' },
         ]
       }
     };
