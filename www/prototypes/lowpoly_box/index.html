@@ -1,1 +1,59 @@
-$(cat /tmp/lowpoly_index.html)
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>低模 Cube 角色预览（开放世界草稿）</title>
+  <style>
+    body { margin: 10px; background: #1a2230; color: #eee; font: 14px sans-serif; }
+    canvas { background: #2a3a4a; border: 1px solid #555; display: block; margin: 10px 0; }
+    select, button { margin: 4px; padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <h2>低模 Cube 角色预览（不接入正式）</h2>
+  <label>角色：
+    <select id="char" onchange="drawChar()"></select>
+  </label>
+  <label>动画：
+    <select id="anim" onchange="drawChar()">
+      <option value="idle">idle</option>
+      <option value="walk">walk</option>
+      <option value="attack">attack</option>
+      <option value="hurt">hurt</option>
+    </select>
+  </label>
+  <button onclick="drawChar()">重绘</button>
+  <canvas id="c" width="400" height="300"></canvas>
+  <div id="info"></div>
+  <script src="../../js/lowpoly_box_chars.js"></script>
+  <script src="../../js/lowpoly_extra_chars.js"></script>
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const sel = document.getElementById('char');
+    const animSel = document.getElementById('anim');
+    const info = document.getElementById('info');
+
+    function populate() {
+      const ids = Object.keys(window.LowpolyBox.CHARS);
+      sel.innerHTML = ids.map(id => `<option value="${id}">${window.LowpolyBox.CHARS[id].name || id}</option>`).join('');
+      drawChar();
+    }
+
+    function drawChar() {
+      const id = sel.value;
+      const anim = animSel.value;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.translate(200, 180);
+      // simple isometric-ish scale
+      const r = window.LowpolyBox.draw(ctx, id, 0, 0, { anim, t: Date.now() / 1000 % 2, scale: 1.2 });
+      ctx.restore();
+      info.textContent = `已绘 ${id} (${window.LowpolyBox.CHARS[id].name}) · 面数约 ${r.faces}`;
+    }
+
+    // wait for scripts
+    window.addEventListener('load', populate);
+  </script>
+</body>
+</html>
