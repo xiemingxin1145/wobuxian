@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>随机奇遇链原型 · 开放世界线</title>
+  <style>
+    body { font-family: sans-serif; background: #1a1a22; color: #eee; max-width: 700px; margin: 40px auto; padding: 20px; }
+    button { margin: 8px; padding: 10px 16px; background: #4f9a8a; border: none; color: #fff; cursor: pointer; }
+    button:hover { background: #6ab0a0; }
+    .state { background: #2a2a38; padding: 15px; margin-top: 20px; border-radius: 8px; }
+    .log { margin-top: 10px; font-size: 14px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <h1>随机奇遇链原型（草稿）</h1>
+  <p>不接正式存档。点按钮看状态变化。</p>
+  <div id="chains"></div>
+  <div class="state">
+    <h3>当前状态</h3>
+    <div id="state">债务: 1000 | 好感: 0 | 下世标记: 无</div>
+  </div>
+  <div class="log" id="log"></div>
+  <script>
+    const state = { debt: 1000, aff: 0, flag: null };
+    const chains = [
+      {
+        name: '贩子赚账',
+        opts: [
+          { t: '举报', debt: 1.1, aff: -10, flag: '下世罚款' },
+          { t: '帮忙抹平', debt: 1, aff: 15 },
+          { t: '不掺和', debt: 1, aff: 0 }
+        ]
+      },
+      {
+        name: '散修求助',
+        opts: [
+          { t: '给灵珠', debt: 1, aff: 20 },
+          { t: '要价', debt: 0.95, aff: -10 },
+          { t: '拒绝', debt: 1, aff: -15, flag: '记仇' }
+        ]
+      },
+      {
+        name: '破庙旧事',
+        opts: [
+          { t: '认下', debt: 1.5, aff: 5, flag: '下世减负' },
+          { t: '烧掉', debt: 1, aff: 0, flag: '下世更猛' },
+          { t: '查清', debt: 1, aff: 10 }
+        ]
+      }
+    ];
+    const div = document.getElementById('chains');
+    chains.forEach(ch => {
+      const h = document.createElement('h3');
+      h.textContent = ch.name;
+      div.appendChild(h);
+      ch.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.textContent = o.t;
+        b.onclick = () => {
+          state.debt = Math.round(state.debt * (o.debt || 1));
+          state.aff += (o.aff || 0);
+          if (o.flag) state.flag = o.flag;
+          document.getElementById('state').textContent =
+            `债务: ${state.debt} | 好感: ${state.aff} | 下世标记: ${state.flag || '无'}`;
+          const log = document.getElementById('log');
+          log.innerHTML = `<div>选了「${ch.name}·${o.t}」</div>` + log.innerHTML;
+        };
+        div.appendChild(b);
+      });
+    });
+  </script>
+</body>
+</html>
