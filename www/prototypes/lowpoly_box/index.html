@@ -11,8 +11,8 @@
 </head>
 <body>
   <h1>方块低模 Q 版角色样例（Cube 拼接）</h1>
-  <div class="info">从 Cube / 长方体拼出的低模人形，零贴图，Canvas 现画。不进正式加载链。含贩子与散修样例。</div>
-  <canvas id="c" width="1200" height="500"></canvas>
+  <div class="info">从 Cube / 长方体拼出的低模人形，零贴图，Canvas 现画。不进正式加载链。含贩子、散修与药农样例。</div>
+  <canvas id="c" width="1400" height="500"></canvas>
   <div id="status">加载中…</div>
   <script src="../../js/lowpoly_box_chars.js"></script>
   <script>
@@ -27,15 +27,17 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const t = performance.now() / 1000;
         // 青衫剑修 idle
-        LowpolyBox.draw(ctx, 'jianxiu', 150, 250, { anim: 'idle', t, face: 0 });
+        LowpolyBox.draw(ctx, 'jianxiu', 120, 250, { anim: 'idle', t, face: 0 });
         // 主角女 walk
-        LowpolyBox.draw(ctx, 'nvzhu', 350, 250, { anim: 'walk', t, face: Math.PI / 4 });
+        LowpolyBox.draw(ctx, 'nvzhu', 320, 250, { anim: 'walk', t, face: Math.PI / 4 });
         // 讨债鬼差 attack
-        LowpolyBox.draw(ctx, 'taozhai', 550, 250, { anim: 'attack', t, face: 0 });
+        LowpolyBox.draw(ctx, 'taozhai', 520, 250, { anim: 'attack', t, face: 0 });
         // 贩子 idle
-        LowpolyBox.draw(ctx, 'fanzi', 750, 250, { anim: 'idle', t, face: 0 });
+        LowpolyBox.draw(ctx, 'fanzi', 720, 250, { anim: 'idle', t, face: 0 });
         // 散修 walk
-        LowpolyBox.draw(ctx, 'sanxiu', 950, 250, { anim: 'walk', t, face: Math.PI / 6 });
+        LowpolyBox.draw(ctx, 'sanxiu', 920, 250, { anim: 'walk', t, face: Math.PI / 6 });
+        // 药农 attack
+        LowpolyBox.draw(ctx, 'yaonong', 1120, 250, { anim: 'attack', t, face: 0 });
         requestAnimationFrame(draw);
       }
       draw();
