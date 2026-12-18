@@ -14,8 +14,8 @@ const partCen = (faces, n) => cen(faces.filter(f => f.part === n).flatMap(f => f
 const ang = (fx, fy) => L.angleFromFace(fx, fy);
 
 // 1. 样例角色，全部由长方体组成
-const expected = ['jianxiu', 'taozhai', 'nvzhu', 'jianxian', 'fanzi', 'sanxiu'];
-ok(window.LowpolyBox === L && expected.every(id => L.ids.includes(id)) && L.ids.length === expected.length, '六个样例：青衫剑修 / 讨债鬼差 / 主角女 / 剑仙 / 贩子 / 散修');
+const expected = ['jianxiu', 'taozhai', 'nvzhu', 'jianxian', 'fanzi', 'sanxiu', 'yaonong'];
+ok(window.LowpolyBox === L && expected.every(id => L.ids.includes(id)) && L.ids.length === expected.length, '七个样例：青衫剑修 / 讨债鬼差 / 主角女 / 剑仙 / 贩子 / 散修 / 药农');
 for (const id of L.ids) {
   const P = L.CHARS[id].parts;
   ok(P.length >= 10 && P.every(p => p.length === 9 && p[4] > 0 && p[5] > 0 && p[6] > 0 && /^#[0-9a-f]{6}$/i.test(p[7])), `${id}：${P.length} 个长方体，尺寸>0、颜色合法`);
