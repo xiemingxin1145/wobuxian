@@ -14,8 +14,8 @@ const partCen = (faces, n) => cen(faces.filter(f => f.part === n).flatMap(f => f
 const ang = (fx, fy) => L.angleFromFace(fx, fy);
 
 // 1. 样例角色，全部由长方体组成
-const expected = ['jianxiu', 'taozhai', 'nvzhu', 'jianxian', 'fanzi', 'sanxiu', 'yaonong'];
-ok(window.LowpolyBox === L && expected.every(id => L.ids.includes(id)) && L.ids.length === expected.length, '七个样例：青衫剑修 / 讨债鬼差 / 主角女 / 剑仙 / 贩子 / 散修 / 药农');
+const expected = ['jianxiu', 'taozhai', 'nvzhu', 'jianxian', 'fanzi', 'sanxiu', 'yaonong', 'heishi'];
+ok(window.LowpolyBox === L && expected.every(id => L.ids.includes(id)) && L.ids.length === expected.length, '八个样例：青衫剑修 / 讨债鬼差 / 主角女 / 剑仙 / 贩子 / 散修 / 药农 / 黑市商人');
 for (const id of L.ids) {
   const P = L.CHARS[id].parts;
   ok(P.length >= 10 && P.every(p => p.length === 9 && p[4] > 0 && p[5] > 0 && p[6] > 0 && /^#[0-9a-f]{6}$/i.test(p[7])), `${id}：${P.length} 个长方体，尺寸>0、颜色合法`);
@@ -101,7 +101,7 @@ const html = fs.readFileSync(path.join(ROOT, 'www', 'index.html'), 'utf8');
 ok(!/lowpoly_box/.test(html), 'www/index.html 未加载 lowpoly_box_chars.js');
 const refs = fs.readdirSync(path.join(ROOT, 'www', 'js')).filter(f => f.endsWith('.js') && f !== 'lowpoly_box_chars.js')
   .filter(f => /LowpolyBox/.test(fs.readFileSync(path.join(ROOT, 'www', 'js', f), 'utf8')));
-ok(refs.join(',') === 'battle_realtime_prototype.js', '正式 js 只有即时战原型引用 LowpolyBox：' + refs.join(','));
+ok(refs.sort().join(',') === 'battle_realtime_prototype.js,dev_openworld.js', '正式 js 只有即时战原型与开发者入口引用 LowpolyBox：' + refs.join(','));
 ok(fs.existsSync(path.join(ROOT, 'www', 'prototypes', 'lowpoly_box', 'index.html')), '独立预览页存在');
 
 console.log(fails ? `FAILED ${fails}` : 'ALL PASS');
