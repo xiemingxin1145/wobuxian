@@ -1,1 +1,1 @@
-$(cat /tmp/lowpoly_full.js)
+PLACEHOLDER_JS

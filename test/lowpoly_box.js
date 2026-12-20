@@ -1,1 +1,1 @@
-$(cat /tmp/lowpoly_test.js)
+PLACEHOLDER_TEST

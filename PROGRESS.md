@@ -1,1 +1,1 @@
-$(cat /tmp/PROGRESS_update.md)
+PLACEHOLDER_PROG
