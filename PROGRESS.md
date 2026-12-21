@@ -1,3 +1,15 @@
+## 开放世界线 · 2026-12-21
+
+- 新增：记账童子（jizhang）Cube 拼接低模样例（官袍高帽 + 算盘），预览页已加入第十个角色。可验证：打开 www/prototypes/lowpoly_box/ 看到记账童子 idle。
+- 更新：`test/lowpoly_box.js` 覆盖十个角色（含 jizhang），单测通过。
+- 更新：`docs/random_adventure_chain_draft.md` 增加第四条「记账童子错账」链草稿（对接 Stage3 债务压力方向）。
+- 现有即时遭遇战原型与奇遇链原型保持可玩，未破坏正式功能。
+
+### 下一步
+- 主人试玩低模预览（含记账童子）、遭遇战原型与奇遇链原型，定数值。
+- 对接 Stage3 债务压力（只读）。
+- 可选：把记账童子链接到 adventure_chain 原型，或再加一个低模角色。
+
 ## 开放世界线 · 2026-12-20
 
 - 建立/使用 openworld-wip 分支。
