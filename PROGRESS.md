@@ -1,3 +1,15 @@
+## 开放世界线 · 2026-12-23
+
+- 新增：追债头子（zhuizhai）Cube 拼接低模样例（高大红眼 + 大账本），预览页已加入第十二个角色。可验证：打开 www/prototypes/lowpoly_box/ 看到追债头子 attack。
+- 更新：`test/lowpoly_box.js` 覆盖十二个角色（含 zhuizhai），单测通过。
+- 更新：`docs/random_adventure_chain_draft.md` 增加第六条「追债头子登门」链草稿（对接追兵战方向）。
+- 现有即时遭遇战原型与奇遇链原型保持可玩，未破坏正式功能。
+
+### 下一步
+- 主人试玩低模预览（含追债头子）、遭遇战原型与奇遇链原型，定数值。
+- 对接 Stage3 债务压力（只读）。
+- 可选：把追债头子链接到 adventure_chain 原型，或再加一个低模角色。
+
 ## 开放世界线 · 2026-12-22
 
 - 新增：破庙道士（pomiao）Cube 拼接低模样例（破袍 + 竹杖 + 旧借据剪影），预览页已加入第十一个角色。可验证：打开 www/prototypes/lowpoly_box/ 看到破庙道士 idle。
