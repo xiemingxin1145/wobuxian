@@ -25,6 +25,30 @@ const chains = [
       { t: '烧掉', debt: 1, aff: 0, flag: '下世更猛' },
       { t: '查清', debt: 1, aff: 10 }
     ]
+  },
+  {
+    name: '记账童子错账',
+    opts: [
+      { t: '对账', debt: 0.85, aff: 15 },
+      { t: '贿赂', debt: 1, aff: 10, flag: '露馅风险' },
+      { t: '告发', debt: 1.15, aff: -20, flag: '记仇' }
+    ]
+  },
+  {
+    name: '破庙道士旧事',
+    opts: [
+      { t: '听完', debt: 1, aff: 10, flag: '下世减负' },
+      { t: '抢走借据', debt: 1.05, aff: -15, flag: '记仇' },
+      { t: '不信', debt: 1, aff: 0 }
+    ]
+  },
+  {
+    name: '追债头子登门',
+    opts: [
+      { t: '认账还款', debt: 0.5, aff: 5 },
+      { t: '强辩拖延', debt: 1.1, aff: -15, flag: '追兵' },
+      { t: '反击', debt: 1.2, aff: -25, flag: '下世更狠' }
+    ]
   }
 ];
 
