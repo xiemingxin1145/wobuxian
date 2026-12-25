@@ -13,15 +13,21 @@
 </head>
 <body>
   <h1>随机奇遇链原型（草稿）</h1>
-  <p>不接正式存档。点按钮看状态变化。</p>
+  <p>不接正式存档。点按钮看状态变化。债压档位为只读预览（对齐 Stage3 四档思路）。</p>
   <div id="chains"></div>
   <div class="state">
     <h3>当前状态</h3>
-    <div id="state">债务: 1000 | 好感: 0 | 下世标记: 无</div>
+    <div id="state">债务: 1000 | 好感: 0 | 下世标记: 无 | 债压: 小账</div>
   </div>
   <div class="log" id="log"></div>
   <script>
     const state = { debt: 1000, aff: 0, flag: null };
+    function debtTier(d) {
+      if (d >= 5000) return '天道通缉';
+      if (d >= 2000) return '重债';
+      if (d >= 800) return '欠款';
+      return '小账';
+    }
     const chains = [
       {
         name: '贩子赚账',
@@ -84,10 +90,11 @@
           state.debt = Math.round(state.debt * (o.debt || 1));
           state.aff += (o.aff || 0);
           if (o.flag) state.flag = o.flag;
+          const tier = debtTier(state.debt);
           document.getElementById('state').textContent =
-            `债务: ${state.debt} | 好感: ${state.aff} | 下世标记: ${state.flag || '无'}`;
+            `债务: ${state.debt} | 好感: ${state.aff} | 下世标记: ${state.flag || '无'} | 债压: ${tier}`;
           const log = document.getElementById('log');
-          log.innerHTML = `<div>选了「${ch.name}·${o.t}」</div>` + log.innerHTML;
+          log.innerHTML = `<div>选了「${ch.name}·${o.t}」（债压变为${tier}）</div>` + log.innerHTML;
         };
         div.appendChild(b);
       });
