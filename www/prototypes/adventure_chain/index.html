@@ -7,26 +7,39 @@
     body { font-family: sans-serif; background: #1a1a22; color: #eee; max-width: 700px; margin: 40px auto; padding: 20px; }
     button { margin: 8px; padding: 10px 16px; background: #4f9a8a; border: none; color: #fff; cursor: pointer; }
     button:hover { background: #6ab0a0; }
+    button.bounty { background: #a45a5a; }
     .state { background: #2a2a38; padding: 15px; margin-top: 20px; border-radius: 8px; }
     .log { margin-top: 10px; font-size: 14px; color: #ccc; }
   </style>
 </head>
 <body>
   <h1>随机奇遇链原型（草稿）</h1>
-  <p>不接正式存档。点按钮看状态变化。债压档位为只读预览（对齐 Stage3 四档思路）。</p>
+  <p>不接正式存档。点按钮看状态变化。债压档位为只读预览（对齐 Stage3.debtPressure：>20000 天道通缉 / >5000 重债 / >1000 欠款 / 其余小账；bounty 挂上 +1 档）。</p>
   <div id="chains"></div>
+  <button id="toggleBounty" class="bounty">挂上追兵（flags.bounty）</button>
   <div class="state">
     <h3>当前状态</h3>
     <div id="state">债务: 1000 | 好感: 0 | 下世标记: 无 | 债压: 小账</div>
   </div>
   <div class="log" id="log"></div>
   <script>
-    const state = { debt: 1000, aff: 0, flag: null };
-    function debtTier(d) {
-      if (d >= 5000) return '天道通缉';
-      if (d >= 2000) return '重债';
-      if (d >= 800) return '欠款';
-      return '小账';
+    const state = { debt: 1000, aff: 0, flag: null, bounty: false };
+    // 对齐 stage3_encounter_draft.js Stage3.debtPressure 阈值与 +bounty 规则（只读模拟，不引入正式模块）
+    function debtPressure(debt, bounty) {
+      const d = Number.isFinite(debt) && debt > 0 ? Math.round(debt) : 0;
+      let tier = d > 20000 ? 3 : d > 5000 ? 2 : d > 1000 ? 1 : 0;
+      if (bounty) tier = Math.min(3, tier + 1);
+      const names = ['小账', '欠款', '重债', '天道通缉'];
+      const traits = ['', '', '快攻双发', '疾攻三发'];
+      const hunters = [1, 2, 3, 4][tier];
+      return { tier, n: names[tier], trait: traits[tier], hunters, debt: d, bounty: !!bounty };
+    }
+    function render() {
+      const p = debtPressure(state.debt, state.bounty);
+      const extra = p.trait ? ` · ${p.trait}（${p.hunters}人）` : ` · ${p.hunters}人`;
+      document.getElementById('state').textContent =
+        `债务: ${state.debt} | 好感: ${state.aff} | 下世标记: ${state.flag || '无'} | 债压: ${p.n}${extra}${p.bounty ? ' [追兵挂上]' : ''}`;
+      document.getElementById('toggleBounty').textContent = state.bounty ? '撤掉追兵（flags.bounty）' : '挂上追兵（flags.bounty）';
     }
     const chains = [
       {
@@ -90,15 +103,23 @@
           state.debt = Math.round(state.debt * (o.debt || 1));
           state.aff += (o.aff || 0);
           if (o.flag) state.flag = o.flag;
-          const tier = debtTier(state.debt);
-          document.getElementById('state').textContent =
-            `债务: ${state.debt} | 好感: ${state.aff} | 下世标记: ${state.flag || '无'} | 债压: ${tier}`;
+          if (o.flag === '追兵') state.bounty = true;
+          const p = debtPressure(state.debt, state.bounty);
           const log = document.getElementById('log');
-          log.innerHTML = `<div>选了「${ch.name}·${o.t}」（债压变为${tier}）</div>` + log.innerHTML;
+          log.innerHTML = `<div>选了「${ch.name}·${o.t}」（债压变为${p.n}${p.trait ? ' · ' + p.trait : ''}）</div>` + log.innerHTML;
+          render();
         };
         div.appendChild(b);
       });
     });
+    document.getElementById('toggleBounty').onclick = () => {
+      state.bounty = !state.bounty;
+      const p = debtPressure(state.debt, state.bounty);
+      const log = document.getElementById('log');
+      log.innerHTML = `<div>${state.bounty ? '挂上' : '撤掉'}追兵（债压变为${p.n}）</div>` + log.innerHTML;
+      render();
+    };
+    render();
   </script>
 </body>
 </html>
