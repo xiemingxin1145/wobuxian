@@ -11,8 +11,8 @@
 </head>
 <body>
   <h1>方块低模 Q 版角色样例（Cube 拼接）</h1>
-  <div class="info">从 Cube / 长方体拼出的低模人形，零贴图，Canvas 现画。不进正式加载链。含贩子、散修、药农、黑市商人、使者、记账童子、破庙道士、追债头子、药童与船夫样例。</div>
-  <canvas id="c" width="3000" height="500"></canvas>
+  <div class="info">从 Cube / 长方体拼出的低模人形，零贴图，Canvas 现画。不进正式加载链。含药童、船夫、道士、药农等样例。</div>
+  <canvas id="c" width="3400" height="500"></canvas>
   <div id="status">加载中…</div>
   <script src="../../js/lowpoly_box_chars.js"></script>
   <script>
@@ -20,25 +20,16 @@
     const ctx = canvas.getContext('2d');
     const status = document.getElementById('status');
     if (typeof LowpolyBox === 'undefined') {
-      status.textContent = '加载失败：lowpoly_box_chars.js 未暴露 LowpolyBox';
+      status.textContent = '加载失败';
     } else {
       status.textContent = '已加载角色: ' + LowpolyBox.ids.join(', ');
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const t = performance.now() / 1000;
-        LowpolyBox.draw(ctx, 'jianxiu', 120, 250, { anim: 'idle', t, face: 0 });
-        LowpolyBox.draw(ctx, 'nvzhu', 320, 250, { anim: 'walk', t, face: Math.PI / 4 });
-        LowpolyBox.draw(ctx, 'taozhai', 520, 250, { anim: 'attack', t, face: 0 });
-        LowpolyBox.draw(ctx, 'fanzi', 720, 250, { anim: 'idle', t, face: 0 });
-        LowpolyBox.draw(ctx, 'sanxiu', 920, 250, { anim: 'walk', t, face: Math.PI / 6 });
-        LowpolyBox.draw(ctx, 'yaonong', 1120, 250, { anim: 'attack', t, face: 0 });
-        LowpolyBox.draw(ctx, 'heishi', 1320, 250, { anim: 'idle', t, face: 0 });
-        LowpolyBox.draw(ctx, 'shizhe', 1520, 250, { anim: 'walk', t, face: Math.PI / 8 });
-        LowpolyBox.draw(ctx, 'jizhang', 1720, 250, { anim: 'idle', t, face: 0 });
-        LowpolyBox.draw(ctx, 'pomiao', 1920, 250, { anim: 'idle', t, face: 0 });
-        LowpolyBox.draw(ctx, 'zhuizhai', 2120, 250, { anim: 'attack', t, face: 0 });
-        LowpolyBox.draw(ctx, 'yaotong', 2320, 250, { anim: 'walk', t, face: Math.PI / 5 });
-        LowpolyBox.draw(ctx, 'chuanfu', 2520, 250, { anim: 'idle', t, face: 0 });
+        const ids = LowpolyBox.ids;
+        ids.forEach((id, i) => {
+          LowpolyBox.draw(ctx, id, 120 + i * 200, 250, { anim: i % 3 === 0 ? 'idle' : i % 3 === 1 ? 'walk' : 'attack', t, face: i * 0.2 });
+        });
         requestAnimationFrame(draw);
       }
       draw();
