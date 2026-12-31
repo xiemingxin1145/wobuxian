@@ -11,7 +11,7 @@
 </head>
 <body>
   <h1>方块低模 Q 版角色样例（Cube 拼接）</h1>
-  <div class="info">从 Cube / 长方体拼出的低模人形，零贴图，Canvas 现画。不进正式加载链。含药童、船夫、道士、药农、散修、黑市商人等样例。</div>
+  <div class="info">从 Cube / 长方体拼出的低模人形，零贴图，Canvas 现画。不进正式加载链。含药童、船夫、道士、药农、散修、黑市商人、破庙道士、追债头子、药贩、剑客等样例（共 15 个）。</div>
   <canvas id="c" width="2400" height="500"></canvas>
   <div id="status">加载中…</div>
   <script src="../../js/lowpoly_box_chars.js"></script>
@@ -27,9 +27,9 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const t = performance.now() / 1000;
         const ids = LowpolyBox.ids;
-        const spacing = Math.min(200, (canvas.width - 100) / Math.max(1, ids.length));
+        const spacing = Math.min(160, (canvas.width - 100) / Math.max(1, ids.length));
         ids.forEach((id, i) => {
-          LowpolyBox.draw(ctx, id, 80 + i * spacing, 250, { anim: i % 3 === 0 ? 'idle' : i % 3 === 1 ? 'walk' : 'attack', t, face: i * 0.2 });
+          LowpolyBox.draw(ctx, id, 60 + i * spacing, 250, { anim: i % 3 === 0 ? 'idle' : i % 3 === 1 ? 'walk' : 'attack', t, face: i * 0.2 });
         });
         requestAnimationFrame(draw);
       }
