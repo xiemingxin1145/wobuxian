@@ -14,8 +14,8 @@ const partCen = (faces, n) => cen(faces.filter(f => f.part === n).flatMap(f => f
 const ang = (fx, fy) => L.angleFromFace(fx, fy);
 
 // 1. 样例角色，全部由长方体组成
-const expected = ['jianxiu', 'nvzhu', 'taozhai', 'jianxian', 'fanzi', 'yaotong', 'chuanfu', 'daoshi', 'yaonong', 'sanxiu', 'heishi', 'pomiao', 'zhuizhai', 'yaofan', 'jianke'];
-ok(window.LowpolyBox === L && expected.every(id => L.ids.includes(id)) && L.ids.length === expected.length, '十五个样例：青衫剑修 / 主角女 / 讨债鬼差 / 剑仙 / 贩子 / 药童 / 船夫 / 道士 / 药农 / 散修 / 黑市商人 / 破庙道士 / 追债头子 / 药贩 / 剑客');
+const expected = ['jianxiu', 'nvzhu', 'taozhai', 'jianxian', 'fanzi', 'yaotong', 'chuanfu', 'daoshi', 'yaonong', 'sanxiu', 'heishi', 'pomiao', 'zhuizhai', 'yaofan', 'jianke', 'liehu', 'yaoshi'];
+ok(window.LowpolyBox === L && expected.every(id => L.ids.includes(id)) && L.ids.length === expected.length, '十七个样例：青衫剑修 / 主角女 / 讨债鬼差 / 剑仙 / 贩子 / 药童 / 船夫 / 道士 / 药农 / 散修 / 黑市商人 / 破庙道士 / 追债头子 / 药贩 / 剑客 / 猎户 / 药师');
 for (const id of L.ids) {
   const P = L.CHARS[id].parts;
   ok(P.length >= 10 && P.every(p => p.length === 9 && p[4] > 0 && p[5] > 0 && p[6] > 0 && /^#[0-9a-f]{6}$/i.test(p[7])), `${id}：${P.length} 个长方体，尺寸>0、颜色合法`);
